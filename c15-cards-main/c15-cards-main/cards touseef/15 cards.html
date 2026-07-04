@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Cards with Filter and Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        
+        #filter-buttons {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #filter-buttons button, #search-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin: 5px;
+        }
+
+        #filter-buttons button:hover, #search-button:hover {
+            background-color: #0056b3;
+        }
+
+        #filter-buttons button:focus, #search-button:focus {
+            outline: none;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-evenly;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: calc(25% - 30px);
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 1200px) {
+            .card {
+                width: calc(33.33% - 30px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: calc(50% - 30px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: calc(100% - 30px);
+            }
+            #filter-buttons button {
+                width: 100%;
+                margin-bottom: 10px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="search for a card...">
+        <button id="search-button" onclick="searchCards()">search</button>
+    </div>
+
+    <div id="filter-buttons">
+        <button onclick="filterCards('all')">all</button>
+        <button onclick="filterCards('SHOES')">SHOES</button>
+        <button onclick="filterCards('SHIRTS')">SHIRTS</button>
+        <button onclick="filterCards('PANTS')">PANTS</button>
+        <button onclick="filterCards('BRACELETS')">BRACELETS</button>
+        <button onclick="filterCards('WATCHES')">WATCHES</button>
+    </div>
+
+    <div id="card-container" class="card-container"></div>
+
+    <script>
+        const cardData = [
+            { title: "loffar", description: "This is a loffer.", category: "SHOES", image: "Images/images.jfif" },
+            { title: "sneaker", description: "This is a sneaker.", category: "SHOES", image: "Images/images (1).jfif" },
+            { title: "shoe", description: "This is a shoes", category: "SHOES", image: "Images/images (2).jfif" },
+            { title: "shirt", description: "This is shirt.", category: "SHIRTS", image: "Images/images (3).jfif" },
+            { title: "shirt", description: "This is a shirt.", category: "SHIRTS", image: "Images/images (4).jfif" },
+            { title: "shirt", description: "This is a shirt.", category: "SHIRTS", image: "Images/images (5).jfif" },
+            { title: "pant", description: "This is a pant.", category: "PANTS", image: "Images/images (6).jfif" },
+            { title: "pant", description: "This is a pant.", category: "PANTS", image: "Images/images (7).jfif" },
+            { title: "pant", description: "This is a pant.", category: "PANTS", image: "Images/images (8).jfif" },
+            { title: "mens bracelet", description: "This is a baracelet.", category: "BRACELETS", image: "Images/images (9).jfif" },
+            { title: "minimal bracelet", description: "This is a bracelet.", category: "BRACELETS", image: "Images/images (10).jfif" },
+            { title: "bracelet", description: "This is a bracelet.", category: "BRACELETS", image: "Images/images (11).jfif" },
+            { title: "watch", description: "This is a watch.", category: "WATCHES", image: "Images/images (12).jfif" },
+            { title: "watch chain", description: "This is a watch.", category: "WATCHES", image: "Images/images (13).jfif" },
+            { title: "minimal watch", description: "This is a watch.", category: "WATCHES", image: "Images/images (14).jfif" },
+        ];
+
+        const cardContainer = document.getElementById('card-container');
+
+        function displayCards(cards) {
+            let cardsHTML = '';
+            for(i=0;i<cards.length;i++){
+                var card = cards[i];
+            
+            
+                cardsHTML += `
+                    <div class="card">
+                        <img src="${card.image}" alt="${card.title}" class="card-image" height="300px" width="300px">
+                        <h3>${card.title}</h3>
+                        <p>${card.description}</p>
+                    </div>
+                `;
+          
+                }
+            cardContainer.innerHTML = cardsHTML;
+        }
+        displayCards(cardData);
+
+        function filterCards(category){
+            var filtercards;
+            if(category==='all'){
+                filtercards = cardData;
+            }
+            else{
+                filtercards= cardData.filter(card=>card.category=== category);
+            }
+            displayCards(filtercards)
+        }
+
+        function searchCards() {
+    var input = document.getElementById("search").value.toLowerCase();
+
+    var filterCard = cardData.filter(card =>
+        card.title.toLowerCase().includes(input)
+    );
+
+    displayCards(filterCard);
+}
+
+    </script>
+</body>
+</html>
